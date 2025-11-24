@@ -15,9 +15,7 @@ import java.util.List;
 
 @Mapper(componentModel = "spring", nullValueMappingStrategy =  NullValueMappingStrategy.RETURN_DEFAULT)
 public interface PetMapper {
-
-	PetMapper INSTANCE = Mappers.getMapper(PetMapper.class);
-
+    
 	//@Mapping(target = "name", source = "name")
 	@Mapping(source = "birthDate", target = "birthDate")
 	Pet mapToEntity(PetDTO petTO);

@@ -10,24 +10,24 @@
 # UNIX or MAC
 spring:
   profiles:
-    active : dev
+    active: prod
 
-logging :
-  # DEBUG, INFO , ERROR
-  level :
-    root : INFO
+  datasource:
+    url: jdbc:mysql://localhost:3306/PETCLINIC_DB?useSSL=false&allowPublicKeyRetrieval=true
+    username: admin
+    password: A$dmin123
+    driver-class-name: com.mysql.cj.jdbc.Driver
 
-  # Output to a temp_folder/file
-  file :
-    name : ${user.home}/logs/application.log
+  sql:
+    init:
+      mode: never
 
-  pattern :
-  # Logging pattern for the console : IT IS OK
-  # console : %d{yy-MM-dd HH:mm:ss} - %logger{36} - %msg%n
+logging:
+  level:
+    root: INFO
 
-  # Logging pattern for file : DONT WORK, DISABLE WRITE FILE LOG
-  # file : %d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%
+  file:
+    name: ${user.home}/logs/application.log
 
-server :
-  port : 8080
-
+server:
+  port: 8080
