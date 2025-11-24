@@ -8,5 +8,6 @@ spring:
     username: admin
     password: A$dmin123
 
-    platform : mysql
-    initialization-mode : always
+  sql:
+    init:
+      mode: always
